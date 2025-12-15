@@ -50,8 +50,6 @@ El proyecto se encuentra dividido en dos componentes principales:
 - Notebook de análisis: contiene todo el proceso de carga, limpieza, exploración y análisis de los datos, así como la generación de métricas y visualizaciones.
 - Mini API: permite acceder de forma estructurada a ciertos resultados del análisis sin necesidad de ejecutar el notebook completo.
 
-De esta manera, el notebook se encarga del análisis y la API actúa como una capa de acceso a la información procesada, manteniendo una separación clara de responsabilidades.
-
 ---
 
 ## 6. Instrucciones de ejecución (local)
@@ -78,7 +76,7 @@ Recomendamos VS Code.
 ```bash
 python -m uvicorn main:app --host 0.0.0.0 --port 5000
 ```
-
+Realizar las peticiones GET desde el navegador.
 ---
 
 ## 7. Ejecución del proyecto en Google Colab (recomendado)
@@ -104,5 +102,6 @@ Ejecutar las celdas del notebook en orden, desde la carga de datos hasta las vis
 ### 7.4 Consideraciones sobre la mini API
 
 La mini API desarrollada con FastAPI está pensada para ejecutarse de forma local.  
-Google Colab no es el entorno recomendado para correr servidores web persistentes, por lo que la API debe ejecutarse siguiendo las instrucciones del punto 6.4.
+En la terminal del Colab, ejecutar el comando uvicorn presente en el .ipynb
+Luego, ejecutar las celdas con los comandos !curl para visualizar las peticiones.
 
